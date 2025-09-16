@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialSpark Media - Ignite Your Online Presence</title>
+    <style>
+        /* Global Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, #4a90e2, #9013fe);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header h1 {
+            font-size: 3em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in;
+        }
+
+        header p {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        header .cta-button {
+            background-color: #ffcc00;
+            color: #333;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            margin-top: 20px;
+        }
+
+        header .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #ffd633;
+        }
+
+        /* Floating Social Icons Animation */
+        .social-bubbles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        .bubble:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .bubble:nth-child(2) { left: 30%; animation-delay: 2s; }
+        .bubble:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .bubble:nth-child(4) { left: 70%; animation-delay: 6s; }
+        .bubble:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+        @keyframes float {
+            0% { transform: translateY(100%); opacity: 0; }
+            50% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100%); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Services Section */
+        #services {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        #services h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #4a90e2;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .service-card h3 {
+            font-size: 1.8em;
+            color: #9013fe;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            font-size: 1.1em;
+            color: #666;
+        }
+
+        /* About Section */
+        #about {
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #9013fe, #4a90e2);
+            color: white;
+            text-align: center;
+        }
+
+        #about h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.2em;
+        }
+
+        /* Contact Section */
+        #contact {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: #f0f4f8;
+        }
+
+        #contact h2 {
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            color: #4a90e2;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        input, textarea {
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-size: 1em;
+        }
+
+        button {
+            background-color: #9013fe;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #7a0fd6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5em; }
+            header p { font-size: 1.2em; }
+            #services h2, #about h2, #contact h2 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="social-bubbles">
+            <div class="bubble">📱</div>
+            <div class="bubble">🎥</div>
+            <div class="bubble">📈</div>
+            <div class="bubble">✨</div>
+            <div class="bubble">🔥</div>
+        </div>
+        <h1>SocialSpark Media</h1>
+        <p>Ignite Your Brand with Expert Social Media Services</p>
+        <button class="cta-button" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Started Today</button>
+    </header>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2>Our Unique Services</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <h3>Ad Campaigns</h3>
+                <p>Run targeted ads that spark engagement and drive results. We handle strategy, creation, and optimization for maximum ROI.</p>
+            </div>
+            <div class="service-card">
+                <h3>Account Handling</h3>
+                <p>Let us manage your social profiles with creative content, timely posts, and audience interaction to build a loyal community.</p>
+            </div>
+            <div class="service-card">
+                <h3>Reels Editing</h3>
+                <p>Transform your ideas into viral reels with professional editing, effects, and music that captivate your audience.</p>
+            </div>
+            <div class="service-card">
+                <h3>Content Strategy</h3>
+                <p>Craft a bespoke plan that aligns with your brand's voice, including trend analysis and performance tracking.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>At SocialSpark Media, we're passionate about turning social media into a powerhouse for your business. With a creative twist on traditional services, we blend innovation, strategy, and fun to make your online presence unforgettable. Whether you're a startup or an established brand, our easy-to-use platform and dedicated support ensure seamless collaboration.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <form action="#" method="post"> <!-- Replace with your form handler, e.g., Formspree or backend script -->
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 SocialSpark Media. All rights reserved.
+    </footer>
+
+    <script>
+        // Simple form submission alert (for demo; replace with actual backend)
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We'll get back to you soon.');
+        });
+    </script>
+
+</body>
+</html>
